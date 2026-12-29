@@ -14,4 +14,4 @@ Version suivie / Supported version: 1.0.x.
 - Les mises à jour du moteur yt-dlp viennent de PyPI et leur empreinte SHA-256 est contrôlée.
 - Les connexions aux sites, faites dans le navigateur intégré, restent dans un profil séparé sur votre ordinateur. Elles ne sont pas protégées contre une personne qui a accès à votre session ou à votre dossier portable.
 - Réglages, historique et journaux ne sont pas chiffrés.
-- Les fichiers publiés ne sont pas signés par l'éditeur. Comparez leur empreinte avec `SHA256SUMS.txt`.
+- Les fichiers publiés ne sont pas signés par l'éditeur. Comparez leur empreinte avec `SHA256SUMS.txt` : voir [CODE_SIGNING.md](CODE_SIGNING.md).

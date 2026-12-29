@@ -16,11 +16,12 @@ jobs:
         os: [windows-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    permissions: { contents: read, id-token: write, attestations: write }
     env: { PYTHONUTF8: "1" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg desktop-file-utils
@@ -63,7 +64,17 @@ jobs:
         run: |
           mkdir /tmp/essai && tar -xzf versions/*-Linux-portable-x86_64.tar.gz -C /tmp/essai
           python outils/essai_edition.py --donnees /tmp/essai/MediaExtract-portable/Donnees --sans-reseau -- /tmp/essai/MediaExtract-portable/MediaExtract.sh
-      - uses: actions/upload-artifact@v7.0.2
+      # Preuve publique que ces fichiers viennent de ce dépôt (Sigstore) ; ne remplace pas la signature Windows
+      - name: Attestation de provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            versions/*.exe
+            versions/*.zip
+            versions/*.deb
+            versions/*.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: editions-${{ runner.os }}
           path: versions/*

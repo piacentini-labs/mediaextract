@@ -67,7 +67,7 @@ def docs(root: Path, prog: Path, extra: dict):
     shutil.copy2(ROOT / "LISEZ-MOI.txt", root / "LISEZ-MOI.txt")
     lic = root / "licences"
     lic.mkdir()
-    for f in ("licences/COMPOSANTS.md", "LICENSE", "NOTICE", "CREDITS.md"):
+    for f in ("licences/COMPOSANTS.md", "LICENSE", "NOTICE", "CREDITS.md", "PRIVACY.md"):
         shutil.copy2(ROOT / f, lic)
     for info in sorted((prog / "site-packages").glob("*.dist-info")):
         for f in info.rglob("*"):

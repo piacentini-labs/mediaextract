@@ -52,7 +52,7 @@ Téléchargez uniquement ce que vous avez le droit de copier : vos propres conte
 ## Limites connues
 
 - Interface en français uniquement.
-- Fichiers sans signature d'éditeur : Windows peut afficher un avertissement ou bloquer l'installeur.
+- Fichiers sans signature d'éditeur : Windows peut afficher un avertissement ou bloquer l'installeur. Voir la [politique de signature](CODE_SIGNING.md).
 - Le poids annoncé est une estimation, moins précise pour les extraits et le son converti.
 - Les sites changent souvent : un téléchargement peut échouer jusqu'à la mise à jour du moteur, qui est automatique.
 - La fenêtre s'ouvre dans Edge, Chrome, Chromium ou Brave. Avec Firefox, elle s'ouvre dans un onglet, sans le navigateur intégré.

@@ -8,6 +8,10 @@ AppPublisherURL=https://jessy-piacentini.com/mediaextract
 AppCopyright=Copyright (C) 2026 Jessy Piacentini
 VersionInfoVersion={#Version}
 VersionInfoCompany=Piacentini Labs
+VersionInfoProductName=MediaExtract
+VersionInfoProductVersion={#Version}
+VersionInfoCopyright=Copyright (C) 2026 Jessy Piacentini
+InfoBeforeFile=confidentialite.txt
 VersionInfoDescription=Installation de MediaExtract
 DefaultDirName={localappdata}\Programs\MediaExtract
 DisableProgramGroupPage=yes
@@ -29,11 +33,15 @@ Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 
 [Tasks]
 Name: "bureau"; Description: "Créer un raccourci sur le Bureau"
+Name: "moteur"; Description: "Mettre à jour automatiquement le moteur de téléchargement (connexion à pypi.org)"
 
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+; choix lu une fois par core/settings.py, puis effacé
+Source: "confidentialite.txt"; DestDir: "{app}\programme"; DestName: "moteur-manuel.flag"; Flags: ignoreversion; Tasks: not moteur
 
 [InstallDelete]
+Type: files; Name: "{app}\programme\moteur-manuel.flag"
 Type: filesandordirs; Name: "{app}\programme\core"
 Type: filesandordirs; Name: "{app}\programme\static"
 Type: filesandordirs; Name: "{app}\programme\site-packages"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Produit la copie propre destinée à GitHub, à partir d'une liste d'éléments autorisés. Ne publie rien.
 
-Usage : python outils/depot.py DOSSIER_DU_DEPOT
+Usage : python outils/depot.py DOSSIER_DU_DEPOT (03-Piacentini-Labs-GitHub/MediaExtract/mediaextract)
 """
 import re
 import shutil
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FICHIERS = (".gitattributes", ".gitignore", "app.py", "launcher.py", "MediaExtract.pyw", "INSTALLER.bat", "requirements.txt", "release.py", "LISEZ-MOI.txt",
-            "README.md", "README.fr.md", "LICENSE", "NOTICE", "CREDITS.md", "CONTRIBUTING.md", "SECURITY.md", "PRIVACY.md", "BUILD.md")
+            "README.md", "README.fr.md", "LICENSE", "NOTICE", "CREDITS.md", "CONTRIBUTING.md", "SECURITY.md", "PRIVACY.md", "BUILD.md", "GOVERNANCE.md", "CODE_SIGNING.md")
 DOSSIERS = (".github", "core", "static", "templates", "tests", "packaging", "licences", "docs", "outils")
 TYPES = {".py", ".pyw", ".js", ".css", ".html", ".png", ".ico", ".md", ".pdf", ".txt", ".iss", ".sh", ".desktop", ".yml", ".svg"}
 # Rien de personnel : chemins de cet ordinateur, adresses autres que celle de contact, clés

@@ -230,6 +230,16 @@ if NET:
     r = c.post("/api/downloads/clear", headers=H, json={"which": "finished"}).json
     check("effacement des téléchargements terminés", r["cleared"] >= 2)
 
+# choix fait dans l'installeur : pas de mise à jour automatique du moteur, lu une seule fois
+from core import paths  # noqa: E402
+settings.update({"engine_auto": True})
+old_dir, paths.APP_DIR = paths.APP_DIR, tempfile.mkdtemp(dir=HOME)
+flag = os.path.join(paths.APP_DIR, "moteur-manuel.flag")
+open(flag, "w").close()
+settings._settings = None
+check("installeur : mise à jour automatique refusée", settings.get()["engine_auto"] is False and not os.path.exists(flag))
+paths.APP_DIR = old_dir
+
 print()
 print("RÉSULTAT :", "tout est OK" if not fails else f"{len(fails)} échec(s) : {fails}")
 if not fails and "--keep" not in sys.argv:

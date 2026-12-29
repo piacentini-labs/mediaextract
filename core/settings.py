@@ -143,6 +143,13 @@ def get():
                 if same:
                     raw["download_folder"] = ""
             _settings = _merge(DEFAULTS, raw)
+            flag = os.path.join(paths.APP_DIR, "moteur-manuel.flag")
+            if os.path.isfile(flag):              # refus de la mise à jour automatique, coché dans l'installeur
+                _settings["engine_auto"] = False
+                try:
+                    os.remove(flag)
+                except OSError:
+                    pass
             save_json(paths.SETTINGS_FILE, _settings)
         return _settings
 

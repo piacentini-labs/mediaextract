@@ -1,0 +1,13 @@
+﻿CONFIDENTIALITÉ
+
+MediaExtract n'envoie rien à son auteur ni à son éditeur : ni compte, ni statistiques, ni publicité. Vos fichiers et vos réglages restent sur votre ordinateur.
+
+Le logiciel se connecte :
+- aux sites de vos liens, quand vous lisez ou téléchargez un lien, et aux sites que vous ouvrez ;
+- à YouTube ou SoundCloud, quand vous faites une recherche ;
+- à PyPI (pypi.org), pour mettre à jour le moteur de téléchargement. PyPI voit votre adresse IP. Vous pouvez refuser cette mise à jour automatique à l'étape suivante, ou plus tard dans les Paramètres ;
+- à SponsorBlock ou à Bing, seulement si vous activez ces options.
+
+Le détail se trouve dans le fichier PRIVACY.md, dossier « licences ».
+
+Téléchargez uniquement ce que vous avez le droit de copier.

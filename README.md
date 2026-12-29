@@ -53,7 +53,7 @@ Only download what you are allowed to copy: your own content, freely licensed wo
 ## Known limitations
 
 - French user interface only.
-- Files carry no publisher signature: Windows may show a warning or block the installer.
+- Files carry no publisher signature: Windows may show a warning or block the installer. See the [code signing policy](CODE_SIGNING.md).
 - The announced size is an estimate, less accurate for excerpts and converted audio.
 - Sites change often: a download may fail until the engine updates, which happens automatically.
 - The window opens in Edge, Chrome, Chromium or Brave. With Firefox it opens in a tab, without the built-in browser.
