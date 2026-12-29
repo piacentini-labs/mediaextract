@@ -6,7 +6,7 @@ deno>=2.9                # moteur JavaScript (programme signé)
 requests[socks]>=2.31
 beautifulsoup4>=4.12
 openpyxl>=3.1
-websockets>=13           # pilotage de la fenêtre (protocole DevTools)
+websockets>=17.4           # pilotage de la fenêtre (protocole DevTools)
 brotli
 certifi
 mutagen                  # pochettes intégrées (FLAC, Opus…)
