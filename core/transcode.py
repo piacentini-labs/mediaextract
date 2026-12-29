@@ -26,6 +26,8 @@ def video_encoders(codec):
             if tools.encoder_ok(enc):
                 out.append(enc)
                 break
+    if codec == "av1" and not tools.encoder_ok("libsvtav1"):
+        return ["libaom-av1"]            # plus lent, mais présent dans les FFmpeg allégés
     return out + [SOFT[codec]]
 
 
@@ -37,6 +39,8 @@ def _venc(enc, codec, kbps):
         a += ["-row-mt", "1", "-cpu-used", "4", "-deadline", "good"]
     elif enc == "libsvtav1":
         a = ["-c:v", enc, "-b:v", f"{kbps}k", "-preset", "8"]
+    elif enc == "libaom-av1":
+        a = ["-c:v", enc, "-b:v", f"{kbps}k", "-cpu-used", "8", "-row-mt", "1"]
     elif enc == "wmv2":
         a = ["-c:v", enc, "-b:v", f"{kbps}k"]
     elif enc.endswith("_nvenc"):

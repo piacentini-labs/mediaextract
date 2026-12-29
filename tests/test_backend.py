@@ -230,6 +230,19 @@ if NET:
     r = c.post("/api/downloads/clear", headers=H, json={"which": "finished"}).json
     check("effacement des téléchargements terminés", r["cleared"] >= 2)
 
+# conversion en AV1, avec l'encodeur rapide puis avec celui des FFmpeg allégés
+from core import tools, transcode  # noqa: E402
+for fast in (True, False):
+    if fast and not tools.encoder_ok("libsvtav1"):
+        continue
+    if not fast:
+        tools._cache["libsvtav1"] = False
+    enc = transcode.video_encoders("av1")[0]
+    out = os.path.join(HOME, f"{enc}.mp4")
+    transcode.run(["-i", clip, "-t", "1", "-an", *transcode._venc(enc, "av1", 500)], out, 1, lambda p: None, lambda: False)
+    check(f"conversion en AV1 ({enc})", os.path.getsize(out) > 1000 and enc == ("libsvtav1" if fast else "libaom-av1"))
+tools._cache.pop("libsvtav1", None)
+
 # choix fait dans l'installeur : pas de mise à jour automatique du moteur, lu une seule fois
 from core import paths  # noqa: E402
 settings.update({"engine_auto": True})

@@ -63,6 +63,9 @@ try:
     check("FFmpeg", bool(e["ffmpeg_version"]), f"{e['ffmpeg_version']} ({e['ffmpeg']})")
     check("Deno", bool(e["deno"]), e["deno"])
     print("        Python", e["python"])
+    encs = set(subprocess.run([e["ffmpeg"], "-hide_banner", "-encoders"], capture_output=True, text=True).stdout.split())
+    lack = {"libx264", "libx265", "libvpx-vp9", "wmv2", "aac", "libmp3lame", "libopus", "libvorbis", "flac", "alac", "wmav2", "pcm_s16le", "gif"} - encs
+    check("encodeurs", not lack and bool(encs & {"libsvtav1", "libaom-av1"}), "manquants : " + ", ".join(sorted(lack)) if lack else "complets")
     clip = os.path.join(tmp, "clip.mp4")
     subprocess.run([e["ffmpeg"], "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:d=2", "-f", "lavfi", "-i", "sine=d=2", "-shortest", clip],
                    check=True, capture_output=True)
