@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MediaExtract
+GenericName=Téléchargeur de vidéos et de musique
+Comment=Vidéos et musique depuis plus de 1 800 sites
+Exec=mediaextract
+Icon=mediaextract
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=vidéo;musique;mp3;mp4;télécharger;convertir;

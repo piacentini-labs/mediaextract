@@ -1,0 +1,70 @@
+# Teste le projet, construit les quatre éditions et essaie chacune d'elles. Ne signe et ne publie rien.
+name: Tests et éditions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  construire:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env: { PYTHONUTF8: "1" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7.1.0
+        with: { python-version: "3.13" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg desktop-file-utils
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup ffmpeg -y --no-progress
+          "MEDIAEXTRACT_FFMPEG=C:\ProgramData\chocolatey\lib\ffmpeg\tools\ffmpeg\bin" >> $env:GITHUB_ENV
+      - run: pip install -r requirements.txt
+      - run: python tests/test_backend.py
+      - run: python release.py
+      # Les sites de vidéo refusent souvent les serveurs de GitHub : essais sans téléchargement
+      - name: Essai de l'édition Windows portable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem versions/*-Windows-portable.zip) C:\essai-portable
+          $d = "C:\essai-portable\MediaExtract-portable"
+          python outils/essai_edition.py --donnees "$d\Donnees" --sans-reseau -- "$d\MediaExtract.exe"
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Essai de l'édition Windows classique
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem versions/*-Windows-installeur.exe
+          Start-Process $f -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/DIR=C:\essai-installe" -Wait
+          python outils/essai_edition.py --donnees "$env:LOCALAPPDATA\MediaExtract" --sans-reseau -- C:\essai-installe\MediaExtract.exe
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process C:\essai-installe\unins000.exe -ArgumentList "/VERYSILENT" -Wait
+          Start-Sleep 5
+          if (Test-Path C:\essai-installe\MediaExtract.exe) { throw "désinstallation incomplète" }
+      - name: Essai de l'édition Linux classique
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./versions/*-Linux-amd64.deb
+          python outils/essai_edition.py --donnees "~/.local/share/MediaExtract" --sans-reseau -- mediaextract
+          sudo apt-get remove -y mediaextract
+      - name: Essai de l'édition Linux portable
+        if: runner.os == 'Linux'
+        run: |
+          mkdir /tmp/essai && tar -xzf versions/*-Linux-portable-x86_64.tar.gz -C /tmp/essai
+          python outils/essai_edition.py --donnees /tmp/essai/MediaExtract-portable/Donnees --sans-reseau -- /tmp/essai/MediaExtract-portable/MediaExtract.sh
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: editions-${{ runner.os }}
+          path: versions/*
+          if-no-files-found: error

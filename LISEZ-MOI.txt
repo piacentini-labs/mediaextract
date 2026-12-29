@@ -1,0 +1,32 @@
+MediaExtract 1.0.0
+==================
+Vidéos et musique depuis plus de 1 800 sites.
+Créateur et développeur : Jessy Piacentini. Éditeur : Piacentini Labs.
+
+DÉMARRER
+  Windows installé   : icône MediaExtract du menu Démarrer.
+  Windows portable   : double-cliquez sur MediaExtract.exe.
+  Linux (.deb)       : MediaExtract dans vos applications.
+  Linux portable     : ./MediaExtract.sh   (Python 3.11 ou plus récent requis)
+
+INSTALLER SOUS WINDOWS
+  Si Windows bloque l'installeur (il n'est pas signé), ouvrez l'édition portable, puis
+  Paramètres > Général > « Installer sur cet ordinateur ».
+
+OÙ VONT LES FICHIERS
+  Vidéos dans Vidéos, son dans Musique, images dans Images.
+  Le bouton dossier permet de choisir une clé USB ou un autre dossier.
+
+ÉDITIONS PORTABLES
+  Vos réglages restent dans le dossier « Donnees », à côté du programme.
+  Gardez ce dossier quand vous remplacez le programme par une nouvelle version.
+
+FENÊTRE
+  L'interface s'ouvre dans Edge, Chrome, Chromium ou Brave, sans barre d'adresse.
+  Avec un autre navigateur (Firefox), elle s'ouvre dans un onglet.
+
+DROITS
+  Téléchargez seulement ce que vous avez le droit de copier.
+  Copyright © 2026 Jessy Piacentini. Logiciel libre, licence GPL-3.0-only, sans aucune garantie.
+  Texte de la licence, composants de tiers : dossier « licences ».
+  Code source, guides : https://github.com/piacentini-labs/mediaextract

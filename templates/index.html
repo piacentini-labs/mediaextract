@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="aurore" data-mode="simple">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaExtract</title>
+<link rel="icon" type="image/png" href="/static/img/icon-64.png">
+<link rel="stylesheet" href="/static/css/app.css?v={{ version }}">
+<script>
+  window.ME = { token: "{{ token }}", version: "{{ version }}", boot: {{ boot|safe }} };
+  // Appliquer le thème avant l'affichage (pas de flash)
+  (function (b) {
+    var a = b.appearance || {}, r = document.documentElement;
+    r.dataset.theme = a.theme || 'aurore'; r.dataset.mode = b.mode || 'simple';
+  })(window.ME.boot);
+</script>
+</head>
+<body>
+<div class="bg-layer" id="bgLayer"></div>
+<div class="bg-dim" id="bgDim"></div>
+
+<div class="shell">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="brand">
+      <img src="/static/img/icon.png" alt="">
+      <div class="brand-txt">
+        <div class="brand-name">Media<span>Extract</span></div>
+        <div class="brand-ver">Version {{ version }}</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sb-status" id="sbStatus" data-go="queue" title="Ouvrir la file d'attente"></div>
+    <div class="sb-foot">
+      <div class="seg mode-switch" id="modeSwitch" data-tour="mode">
+        <button data-mode="simple">Simple</button><button data-mode="pro">Pro</button>
+      </div>
+      <button class="btn icon sm ghost right" id="sbCompactBtn" title="Réduire / agrandir le menu"></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar glass">
+      <div>
+        <div class="page-title" id="pageTitle">Télécharger</div>
+        <div class="page-sub" id="pageSub"></div>
+      </div>
+      <div class="top-actions">
+        <button class="cmd-btn" id="cmdBtn" data-tour="palette"><span class="ico-search"></span><span class="lbl grow">Rechercher une action, coller un lien…</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button class="btn icon ghost" id="folderBtn" title="Ouvrir le dossier de téléchargement"></button>
+        <button class="btn icon ghost" id="themeBtn" title="Changer de thème"></button>
+      </div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script type="module" src="/static/js/main.js?v={{ version }}"></script>
+</body>
+</html>
