@@ -2,7 +2,7 @@
 flask>=3.0
 yt-dlp>=2026.12.12
 yt-dlp-ejs>=0.9          # défis JavaScript de YouTube
-deno>=2.9                # moteur JavaScript (programme signé)
+deno>=2.9.10                # moteur JavaScript (programme signé)
 requests[socks]>=2.31
 beautifulsoup4>=4.12
 openpyxl>=3.1
